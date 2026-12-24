@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean &amp; Brew - Trải nghiệm hương vị cà phê đích thực</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <img src="assets/images/logo.png" alt="Logo Bean &amp; Brew">
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#home" class="nav-link active">Trang chủ</a>
+        <a href="#menu" class="nav-link">Thực đơn</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </nav>
+
+      <a href="#order-section" class="cart-btn cart-badge-btn">
+        Giỏ hàng <span id="header-cart-count" class="badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img src="assets/images/banner.jpg" alt="Banner cà phê Bean &amp; Brew" class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content hero-box">
+        <h1>Trải nghiệm hương vị cà phê đích thực</h1>
+        <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+        <a href="#menu" class="btn btn-brown btn-primary">Khám phá thực đơn &rarr;</a>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <h2 class="section-title">Thực đơn nổi bật</h2>
+        <div class="title-line title-underline"></div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/images/item-01.jpg" alt="Cà phê sữa đá" class="product-img">
+            </div>
+            <h3 class="product-title">Cà phê sữa đá</h3>
+            <p class="product-desc">Đậm đà, thơm ngon, đúng vị Việt.</p>
+            <div class="price product-price">35.000 đ</div>
+            <button type="button" class="btn btn-brown btn-primary btn-block" onclick="addToCart(1)">
+              + Thêm vào giỏ
+            </button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/images/item-02.jpg" alt="Matcha Latte" class="product-img">
+            </div>
+            <h3 class="product-title">Matcha Latte</h3>
+            <p class="product-desc">Vị trà xanh thanh mát, béo nhẹ.</p>
+            <div class="price product-price">55.000 đ</div>
+            <button type="button" class="btn btn-brown btn-primary btn-block" onclick="addToCart(2)">
+              + Thêm vào giỏ
+            </button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="assets/images/item-03.jpg" alt="Bánh Tiramisu" class="product-img">
+            </div>
+            <h3 class="product-title">Bánh Tiramisu</h3>
+            <p class="product-desc">Mềm mịn, hương vị Ý đặc trưng.</p>
+            <div class="price product-price">65.000 đ</div>
+            <button type="button" class="btn btn-brown btn-primary btn-block" onclick="addToCart(3)">
+              + Thêm vào giỏ
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order-section" class="order-section">
+      <div class="container order-grid">
+        <div class="card cart-card">
+          <h3>Giỏ hàng của bạn</h3>
+          <div class="table-wrap table-responsive">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Món</th>
+                  <th>Đơn giá</th>
+                  <th>Số lượng</th>
+                  <th>Thành tiền</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cart-items"></tbody>
+            </table>
+          </div>
+
+          <div class="cart-footer">
+            <button type="button" id="clear-cart-btn" class="btn-light btn-outline">Xóa giỏ hàng</button>
+            <div class="total-price">
+              Tổng tiền: <strong id="cart-total">0 đ</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card checkout-card">
+          <h3>Thông tin đặt hàng</h3>
+          <form id="order-form" novalidate>
+            <div class="form-group">
+              <label for="fullname">Họ và tên <span class="required">*</span></label>
+              <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+              <small class="err error-msg" id="err-name"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" required>
+              <small class="err error-msg" id="err-email"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Số điện thoại <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="Nhập 10 chữ số" maxlength="10" required>
+              <small class="err error-msg" id="err-phone"></small>
+            </div>
+
+            <button type="submit" class="btn btn-brown btn-primary btn-block">Đặt hàng</button>
+            <div id="message" class="mt-3" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Bean &amp; Brew</h4>
+        <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+      </div>
+      <div>
+        <h4>Liên kết nhanh</h4>
+        <p class="footer-links">
+          <a href="#home">Trang chủ</a> ·
+          <a href="#menu">Thực đơn</a> ·
+          <a href="#contact">Liên hệ</a>
+        </p>
+      </div>
+      <div>
+        <h4>Thông tin liên hệ</h4>
+        <p>Hà Nội, Việt Nam</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © 2026 Bean &amp; Brew · CSE122 – Đại học Thủy Lợi
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
